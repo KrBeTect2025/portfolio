@@ -67,7 +67,7 @@
           <p class="sg-label sg-role">Backend developer</p>
           <!-- The real name is in .sg-sr for screen readers and search; the visible copy scrambles into place. -->
           <h1 class="sg-name"><span class="sg-sr">Krish Rathore</span><span class="sg-dec" id="nameText" aria-hidden="true">Krish Rathore</span></h1>
-          <p class="sg-pitch">I build Python backends and test them until they hold. 7 merged pull requests in open source, including 6 fixes in AMD GAIA.</p>
+          <p class="sg-pitch">I build Python and Java backends and test them until they hold. 7 merged pull requests in open source, including 6 fixes in AMD GAIA.</p>
           <p class="sg-mono sg-now"><span class="sg-accent">now</span>&nbsp;&nbsp;CS at RV Institute of Technology and Management, Bengaluru</p>
         </div>
       </section>
@@ -110,6 +110,23 @@
             </div>
           </article>
 
+          <article class="sg-card sg-card--wide">
+            <div class="sg-wide-text">
+              <div class="sg-row"><span class="sg-label">Java 21 / Spring Boot / PostgreSQL / JWT</span><span class="sg-label">Demo not deployed yet</span></div>
+              <h3 class="sg-title">Vault</h3>
+              <p class="sg-desc">A digital wallet where people add money, pay each other by email or phone and download statements. Built around what makes money software hard: payments that arrive at the same moment, retries that must not pay twice, and balances that can be proven.</p>
+              <dl class="sg-status">
+                <dt>Ledger</dt><dd>Double-entry: every transaction sums to zero, and an admin check recomputes every balance</dd>
+                <dt>Login</dt><dd>15-minute JWTs, rotating refresh tokens; a reused token revokes every session</dd>
+                <dt>Tests</dt><dd>58 tests against real PostgreSQL, run by CI on every push</dd>
+              </dl>
+              <div class="sg-links">
+                <a class="sg-link" href="https://github.com/KrBeTect2025/vault" target="_blank" rel="noopener" aria-describedby="newTab">Source code<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              </div>
+            </div>
+            <div class="sg-big sg-big--stack"><span class="sg-big-n">25/100</span><span class="sg-label">simultaneous payments let through from a &#8377;2,500 wallet, exactly as many as it can pay for. With the row lock removed, all 100 went through.</span></div>
+          </article>
+
           <article class="sg-card">
             <span class="sg-label">Python / FastAPI / LLM / RAG</span>
             <h3 class="sg-title">Lab Report Explainer</h3>
@@ -141,21 +158,23 @@
         </div>
         <div class="sg-skills">
           <article class="sg-card">
-            <div class="sg-comp-head"><h3 class="sg-comp-title">Languages</h3><span class="sg-label sg-accent" aria-hidden="true">4</span></div>
+            <div class="sg-comp-head"><h3 class="sg-comp-title">Languages</h3><span class="sg-label sg-accent" aria-hidden="true">5</span></div>
             <ul class="sg-skill-list">
               <li><span class="sg-skill">Python</span><span class="sg-used">PEER, Lab Report Explainer, AMD GAIA</span></li>
-              <li><span class="sg-skill">JavaScript</span><span class="sg-used">PEER, this site</span></li>
+              <li><span class="sg-skill">Java</span><span class="sg-used">Vault</span></li>
+              <li><span class="sg-skill">JavaScript</span><span class="sg-used">PEER, Vault, this site</span></li>
               <li><span class="sg-skill">QML</span><span class="sg-used">desktop environment</span></li>
-              <li><span class="sg-skill">SQL</span><span class="sg-used">SQLite notes with full-text search</span></li>
+              <li><span class="sg-skill">SQL</span><span class="sg-used">Vault on PostgreSQL, SQLite notes</span></li>
             </ul>
           </article>
           <article class="sg-card">
-            <div class="sg-comp-head"><h3 class="sg-comp-title">Backend and web</h3><span class="sg-label sg-accent" aria-hidden="true">4</span></div>
+            <div class="sg-comp-head"><h3 class="sg-comp-title">Backend and web</h3><span class="sg-label sg-accent" aria-hidden="true">5</span></div>
             <ul class="sg-skill-list">
+              <li><span class="sg-skill">Spring Boot</span><span class="sg-used">Vault, with Spring Security</span></li>
               <li><span class="sg-skill">FastAPI</span><span class="sg-used">PEER, Lab Report Explainer</span></li>
               <li><span class="sg-skill">WebRTC and WebSockets</span><span class="sg-used">PEER, direct encrypted transfer</span></li>
               <li><span class="sg-skill">Redis</span><span class="sg-used">PEER, codes that expire</span></li>
-              <li><span class="sg-skill">Docker</span><span class="sg-used">PEER</span></li>
+              <li><span class="sg-skill">Docker</span><span class="sg-used">PEER, Vault</span></li>
             </ul>
           </article>
           <article class="sg-card">
@@ -170,7 +189,7 @@
           <article class="sg-card">
             <div class="sg-comp-head"><h3 class="sg-comp-title">Practice</h3><span class="sg-label sg-accent" aria-hidden="true">3</span></div>
             <ul class="sg-skill-list">
-              <li><span class="sg-skill">Testing</span><span class="sg-used">pytest, Playwright; 320 tests in Lab Report Explainer</span></li>
+              <li><span class="sg-skill">Testing</span><span class="sg-used">pytest, JUnit, Testcontainers, Playwright; 320 tests in Lab Report Explainer</span></li>
               <li><span class="sg-skill">Open source</span><span class="sg-used">7 merged pull requests</span></li>
               <!-- script.js adds the contribution count from the GitHub data after "every project". -->
               <li><span class="sg-skill">Git and GitHub</span><span class="sg-used">every project<span id="skillGit"></span></span></li>

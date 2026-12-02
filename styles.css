@@ -123,6 +123,11 @@ h1, h2, h3 { font-weight: 500; }
 .sg-card--lead { grid-column: span 2; grid-row: span 2; padding: 40px; }
 /* With only two projects, the second fills the third column next to the headline one. */
 .sg-card--tall { grid-row: span 2; }
+/* A full-width project: the text on the left, its one big number on the right. */
+.sg-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.sg-wide-text { display: grid; gap: 14px; }
+.sg-big--stack { flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; }
+.sg-big--stack .sg-label { padding: 0; max-width: 30ch; line-height: 1.5; }
 .sg-title-lg { margin: 16px 0 0; font-size: clamp(30px, 3.2vw, 46px); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
 .sg-title { margin: 8px 0 0; font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
 .sg-desc-lg { margin: 0; max-width: 600px; font-size: 17px; line-height: 1.55; color: var(--muted); }
@@ -309,6 +314,7 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 900px) {
   .sg-bento { grid-template-columns: minmax(0, 1fr); }
   .sg-bento > * { grid-column: auto; grid-row: auto; }
+  .sg-card--wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .sg-how { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   /* Too narrow for three equal columns without wrapping the ends: one centred item per line, as on phones. */
   .sg-bottom { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
