@@ -1,121 +1,160 @@
-# DESIGN.md: Signal (Krish Rathore portfolio)
+# DESIGN.md: Lakeside (Krish Rathore portfolio)
 
-Read this before building or changing any page of the portfolio. It describes how the Signal direction looks, moves and reads, so every page stays consistent. The reference build is this repository's `index.html`, `styles.css` and `script.js`.
+Read this before building or changing any page of the portfolio. It describes how Lakeside looks,
+moves and reads, so every change stays consistent. The reference build is this repository's
+`index.html`, `styles.css`, `scenes.js` and `script.js`.
 
-## 1. Visual theme
+## 1. Idea
 
-Dark, quiet and technical. One live picture at each end of the page, everything between them is still.
+One narrow strip of content over a living landscape: a lake under a big tree, drawn in dot-matrix
+pixels (`scenes.js`). On wide screens it stays behind the whole page, seen whole at the top and
+along both sides while you read, and it keeps one season for the whole visit: summer, autumn, winter or a
+moonlit night, picked at random on load and never the same twice in a row. The season button (top
+right) blends it into the next one. On phones it is the opening picture. The strip's colour and the
+accent follow the season everywhere.
 
-- The page is a short journey: it opens at dusk (the cloud sea scene, sun setting) and ends at sunrise seen from orbit (the edge orbit scene, requests arcing between city lights). The background darkens from dusk to night on the way down, so the ending feels like an arrival.
-- The hero is asymmetric (text top left, sun to the right). The ending is centred. Tension at the top, resolution at the bottom.
-- Orange is the only accent. It comes from the scenes themselves (#F38020 appears in both), so the page and the art share one light.
+The ending has its own picture, drawn from scratch in the same dots: green and violet
+northern lights moving over snowy mountains. It
+builds up as you scroll into it, and its edge passes behind the big "Krish".
 
-## 2. Colour tokens
+Dotted construction lines run the length of the page along the strip's edges, over the landscape,
+and cross the whole screen at every section break, with a small cross where they meet.
+
+Rules that carry the design:
+
+1. **The landscape is the colour.** Everything else is quiet: one panel colour and one accent,
+   both taken from the season.
+2. **Formal type.** Instrument Sans for everything you read, JetBrains Mono for labels, numbers and
+   the final wordmark. No pixel fonts.
+3. **Geometry is information.** A line marks the strip's edge or a section break. Every break
+   reaches both edges of the screen.
+
+## 2. Colour
 
 | Token | Value | Use |
 |---|---|---|
-| `ground-dusk` | `#0E0E0F` | Page background from the top to about 1400 px. Same as the cloud sea scene's own background, so the hero has no edge. |
-| `ground-night` | `#04060C` | Page background at the bottom. Same as the edge orbit scene's background. |
-| `surface` | `#141416` | Cards. |
-| `hairline` | `#232327` | 1 px dividers and card borders. `#36363C` on hover. |
-| `ink` | `#EDEDED` | Headings and body text. |
-| `ink-soft` | `#C9C9C9` | Long body text inside cards and the About paragraph. |
-| `muted` | `#9A9A9A` | Secondary text and labels. Passes 4.5:1 on both grounds. |
-| `faint` | `#8A8A92` | Month labels, legends and `dt` labels at 11 to 12 px uppercase. Still passes 4.5:1; never go darker for text. |
-| `accent` | `#F38020` | Section numbers, the "now" tag, key numbers, the primary button, focus rings. |
-| `accent-hot` | `#FAAE40` | Only for the busiest contribution days and the Star Border light. |
-| `live` | `#3FCB7E` | The "Live" dot on a deployed project. Nothing else. |
-| `error` | `#E5484D` | The copy button's error state. Nothing else. |
+| `panel` | set live | The strip. Summer `#0B1310`, autumn `#14100B`, winter `#0C1017`, night `#080A12`. |
+| `accent` | set live | Summer `#A2D46C`, autumn `#E9A05A`, winter `#A9C7E6`, night `#E8C98A`. Section numbers, the Now label, key numbers, the index marker, the Email me button. |
+| `raised` | panel + 3.5% white | Cards, the pull request list, chips. |
+| `ink` / `ink-2` | `#EEECE6` / `#CAC8C1` | Headings and key text / body. |
+| `muted` | `#9D9B94` | Labels and meta; the lowest colour allowed for text. |
+| `faint` | `#64625C` | Leaders only, never text. |
+| `line` / `line-2` / `line-scene` | ink at 14% / 26% / 30% | Borders / hover borders / the dotted lines over the landscape. |
+| `gh0`..`gh4` | `#161B22` `#0E4429` `#006D32` `#26A641` `#39D353` | GitHub's own contribution greens. |
+| `merged` / `add` / `del` | `#A371F7` / `#3FB950` / `#F85149` | Pull request state and line counts, as on GitHub. |
 
-Contribution squares use the edge orbit palette, empty to busiest: `#181B20`, `#5C3015`, `#A85514`, `#F38020`, `#FAAE40`. Lightness rises in even steps, so the levels read without colour too.
+A dark veil (up to 34% black) lies over the landscape while you read, so the sides stay calm; it
+lifts at the top and over the ending.
 
-## 3. Typography
+### Word colours
 
-| Role | Font | Size / weight / leading / tracking |
+Words take colour by meaning, never for decoration. Each colour means one thing everywhere:
+
+| Token | Value | Used for | Examples |
+| --- | --- | --- | --- |
+| `--w-proof` | green `#A2D46C` | Numbers that prove something | 50 GB, 25/100, GitHub stats |
+| `--w-tech` | sky `#8FC1EC` | Languages and tools in a sentence | none right now |
+| `--w-org` | lilac `#B8A6F2` | Open source projects contributed to | AMD GAIA, Elastic |
+| `--w-idea` | amber `#E9A05A` | The point of the sentence | Quiet systems, loud tests; no size limit |
+
+The rules:
+
+1. If a word is none of these four, it stays the normal text colour.
+2. One idea per paragraph. Only the How I work line has three, because they form one list.
+3. Plain coloured text only: no highlighter, underline, glow or background.
+4. Colour goes in the intro, the cards and the How I work copy. Titles, labels, tags, buttons and
+   lists of tools (the Toolkit line, card stacks) stay neutral.
+5. The season accent is for markers and controls, never words in a sentence: section numbers, the
+   full stop on titles, "Now", list numbers, hover and focus.
+6. Every colour passes 4.5:1 on every panel.
+
+Project cards keep their own colour for the dot drawing and the pointer glow only. "Krish Rathore"
+and the big "Krish" scramble in the accent and settle to white. A few dozen faint square motes in
+the palette colours drift up the page.
+
+## 3. Type
+
+| Role | Font | Size / weight |
 |---|---|---|
-| Name (hero) | JetBrains Mono | clamp(36px, 5.6vw, 80px) / 500 / 1.0 / -0.06em |
-| Closing line ("Say hi.") | Instrument Sans | clamp(64px, 9vw, 132px) / 500 / 0.9 / -0.05em |
-| Section heading | Instrument Sans | clamp(30px, 3vw, 44px) / 500 / 1.1 / -0.03em |
-| Card title, headline | Instrument Sans | clamp(30px, 3.2vw, 46px) / 500 / 1.0 / -0.035em |
-| Card title, small | Instrument Sans | 28px / 500 / 1.05 / -0.03em |
-| Principle | Instrument Sans | 21px / 400 / 1.35 / -0.01em |
-| Body | Instrument Sans | 15 to 17px / 400 / 1.55 |
-| Label (eyebrow) | JetBrains Mono | 12px / 400 / uppercase / +0.08em |
-| Big number | JetBrains Mono | 36 to 76px / 500 / 1.0 / -0.04 to -0.06em |
+| Name | Instrument Sans | 40 to 58px / 600, tracking -0.045em |
+| "Say hi." | Instrument Sans | 64 to 132px / 500, tracking -0.05em |
+| Section title | Instrument Sans | 30px / 500, tracking -0.03em |
+| Pitch, about | Instrument Sans | 18 to 20px / 400, `ink` |
+| Body | Instrument Sans | 15px / 400, 1.65 leading |
+| Labels | JetBrains Mono | 11px / 500, uppercase, +0.08em |
+| Numbers | JetBrains Mono | 22 to 28px / 500 |
+| Wordmark | JetBrains Mono | the page width / 2.62, letter margins measured from the font |
 
-Section labels are numbered like a route: `01 / Work`, `02 / Skills`, `03 / GitHub`, `04 / Approach`, `05 / Contact`. The number is in `accent`.
+A section head is three lines: the numbered label (`01 / GitHub`, number in the accent) with a
+dotted leader and a meta on the right, the title, and one line of description.
 
-## 4. Space, radius, layout
+## 4. Space and layout
 
-- Side padding 48 px on desktop, 20 px on phones. Sections are 160 px apart (112 px on phones).
-- Radii: 16 px cards, 12 px focus areas, 8 px tooltips, 999 px buttons.
-- Work is a 3-column bento: the headline project spans 2 columns and 2 rows. With only two projects, the second card spans both rows of the third column (`.sg-card--tall`).
-- Skills is four equal compartments in a row (2 by 2 below 1100 px, stacked under 640 px).
-- GitHub and Approach are two-column splits (4:8 and 5:7) that stack below 1100 px and 900 px.
-- No shadows; the only exception is the soft ring around the "Live" dot. Depth comes from the two grounds and the scenes.
-- There is no top bar. Navigation is the glass pill fixed 16 px above the bottom of the screen (plus the safe area on phones), so the page bottom keeps 96 px of padding to stay clear of it.
+- The hero is the landscape alone, 64% of the screen tall, with where and when underneath
+  (Bengaluru's coordinates and the time in IST).
+- The strip is 656px wide, centred, 36px inside it (phones: full width, 20px inside, edge lines
+  10px from the screen's sides). Its top fades in from the landscape over 150px, its bottom fades
+  out over 200px into the ending.
+- Sections have 72px above and below their content (56px on phones). Bands are 14px.
+- Cards and panels have 8px corners; buttons, tags and the command bar are pills.
+- Wide screens (1200px and up): the Index panel 44px left of the strip, with the current season
+  under it; the rail of links 44px right of it. Both sit on the panel colour so they read over the
+  landscape, and both step aside over the ending.
 
 ## 5. Components
 
-- **Scene frame.** `<ascii-art>` from ascii.rest inside a box with a fixed shape and `overflow: hidden`. Hero: 16:7 on desktop with the text over its dark left edge; on phones the page opens with the scene (2:1, full width) and the text follows below it. Gradients fade the left, top and bottom into `ground-dusk`. Ending: sized like `background-size: cover` anchored to the bottom (never more than 4 times the page width), its top and bottom fading into `ground-night`. On wide screens it sits behind the contact text and the wordmark, and the text sits on top of it. On phones (640 px and under) it starts 150 px above the wordmark and runs to the bottom of the page, under the navigation pill. There it is drawn larger (at least 2.7 times the screen width) and lined up with the name instead of the bottom: the Earth's glowing edge crosses "Krish" 40% of the way down its letters. The last line is centred, one item per line, with a soft shade behind its words.
-- **Project card.** Label (stack), title, one paragraph, then a `Works / Not yet` or `Note` list, then links. Every card says what does not work yet.
-- **Skill compartment.** A card titled Languages, Backend and data, Front end or Practice, with its count in `accent`. Each skill is a row: the name, then in small mono the project that uses it. A skill with no project behind it does not go on the page.
-- **Contribution map.** Laid out like GitHub's own: one rounded square per day (3 px apart), 53 weeks by 7 days, month labels above; below, the year's total on the left and the Less/More key and the GitHub profile link on the right. The last 30 days and the streak sit beside it, so no number appears twice. Reads `data/contributions.json`, which the deploy writes daily. Days sit 16 px apart where the whole year fits, closing up to 12 px; only where 12 px does not fit (phones) does the box scroll sideways.
-- **Primary button.** Orange pill, dark text, 56 px tall, wrapped in the Star Border ring.
-- **Copy button.** Outline pill showing the address, with the Status Mark glyph and a one-word state: Copy, Copying, Copied, Blocked. It blurs the scene behind it (10 px).
-- **Contact shade.** A soft radial shade follows the contact text, and the paragraph and social links carry a dark halo, so they stay readable where the orbit passes behind them.
-- **Navigation pill.** Five mono links (work, skills, github, approach, contact) in a minimal pill: a flat 10% white fill and nothing else (no blur, sheen, rim or shadow; keep the fill at 10% or less). The words carry a soft dark halo so they stay apart from anything passing under the pill. A second 10% layer sits behind the section being read and slides between links (0.4 s, no overshoot). Nothing is marked in the hero. Clicking a link marks it at once and the sections passed on the way are not marked. Links get a faint highlight on hover (real pointers only) and press in slightly on tap. The pill slides away while the visitor reads down the page and comes back when they scroll up, reach the top or the bottom, or Tab into it; with motion off it never leaves.
-- **Wordmark.** "Krish" in JetBrains Mono 500, at the very end of the contact stage over the Earth. Monospace letters are all one width, which leaves uneven gaps, so each letter has a margin measured from the font's outlines: the gaps look even and the letters span 2.61em edge to edge, exactly centred. Above 640 px the font size is the stage width minus the margins, divided by 2.62, so the K starts at the page's left margin and the h ends at its right; phones keep 2.8, which the ending scene is lined up with. The last line below is a three-column grid with equal sides, so its middle item sits on the centre line. Decorative, so hidden from screen readers; the name is already the h1.
+- **Intro.** Label, name, Ctrl K and Say hi, the pitch (counts in the accent, filled from the
+  data), the Now line, a joined row of icon links ending in Resume (PDF).
+- **01 / GitHub: On GitHub.** Three numbers (last year, last 30 days, current streak), then the
+  calendar in GitHub's layout and greens, with tooltips and arrow-key reading.
+- **02 / Work: Selected work.** Four cards: a dot drawing of the idea (tinted by the accent; hover
+  shows the real screen), stack label and status, title, two lines, the number that shows it
+  works, logos and links. The arrow opens the details (facts, and a "Not yet" line where one is
+  true). More projects below.
+- **03 / Open source: Contributions.** Organisation avatars, Shipped to, Merged/Open tabs, rows of
+  pull requests (title, repo, +/- lines, date, state), five then Show all.
+- **04 / Toolkit: Tools I have used.** Three rows of logo chips drifting slowly; See all opens the
+  grouped list the rows are built from.
+- **05 / Approach: How I work.** The about line, Lately / Currently building / Toolkit, and three
+  numbered rules.
+- **06 / Contact (the ending).** The original Signal ending over the aurora: "Say hi."
+  resolving from its edges, the line about what to email, Email me inside Star Border, the copy
+  button with Status Mark, the links, the big "Krish" rising letter by letter, and the last line
+  (name and year; Pause animation, Back to top).
+- **Command bar.** A pill at the bottom centre that types a few things it can do; `/` or Ctrl K
+  opens the menu (go to a section, copy the email, open the resume, pause, links).
 
 ## 6. Motion
 
-Budget: the two scenes, one load effect, one arrival effect, the fade-in of blocks as they come into view, the wordmark rise, and hover or focus feedback. The wordmark is the only thing tied to scroll position; the fade-ins play once.
+| What | Trigger | Notes |
+|---|---|---|
+| Landscape | Always, 30 fps cap | Leaves rustle, water glitters, a fish jumps, birds cross by day; leaves fall in autumn, snow in winter and at night; stars twinkle, windows glow across the lake at night. |
+| Life | Always, with its season | One small thing each: a duck (summer), geese far off (autumn), a red cardinal on the pier (winter), a shooting star now and then (night). Keep it this quiet. |
+| Season | Season button | The landscape blends into the next season over 1.8 s; panel and accent follow in four steps. Clicks during a change wait their turn. |
+| Veil | Scroll | Wide screens: dims the landscape while reading, lifts at the top. |
+| Aurora | Scroll into the ending | Stars and mountains, then three curtains of light one after the other; they keep moving. Eased towards the scroll position. |
+| Toolkit rows | Always | Linear drift, paused on hover. |
+| Index marker | Scroll | An accent line grows from the active label to the strip. |
+| "Say hi." | Comes into view | Resolves edges first, then a light runs once round Email me. |
+| Wordmark | Scroll | Letters rise one after another as it comes into view. |
+| Card hover | Pointer | Dot drawing cross-fades to the screenshot. |
 
-| Effect (React Bits name) | Where | Trigger | Notes |
-|---|---|---|---|
-| Decrypted Text | Hero name | Page load, once | Left to right, 45 ms steps. |
-| Decrypted Text | "Say hi." | Comes 60% into view, once; again on hover | Edges first, centre last, so the line converges. |
-| Spotlight Card | Project cards and skill compartments | Pointer move | Radial accent glow at 12%. |
-| Warm Tooltip | Contribution squares | Hover, or arrow keys after focusing the map | First tooltip waits 320 ms, the next ones open at once for 500 ms after leaving. |
-| Star Border | Email button | Once after "Say hi." resolves; loops while hovered or focused | One light travelling the outline, then it fades. |
-| Status Mark | Copy button | Click | Ring, spinning arc, then a check. |
-| (own) Section highlight | Navigation pill | The section crossing a band 40 to 45% down the screen; the page bottom counts as contact; a click | Slides 0.4 s, ease out. |
-| (own) Pill away | Navigation pill | Scrolling down 12 px or more past half a screen; back on 12 px up, at the top or bottom, or on focus | 0.45 s slide and fade. Off with motion off. |
-| (own) Wordmark rise | "Krish" at the bottom | Scroll: 0 when its top reaches the screen bottom, 1 when it is fully in view | Letters rise and fade in from below a clip line one after another (each starts 0.15 later). |
-| (own) Fade in | Section heads, cards, GitHub numbers and map, Approach text and rules, contact text (not the hero, "Say hi." or the wordmark) | Comes into view, once | 20 px rise and fade, 0.9 s; blocks side by side follow each other by 0.09 s. Nothing is hidden without JavaScript or with motion off. |
+Each picture runs only while it is on screen; the landscape rests once the aurora starts to
+cover it. Reduced motion or Pause animation stops everything: the landscape draws one still frame
+for the season, "Say hi." and "Krish" are already in place, the rows wrap into a grid.
 
-Rules: the Pause animation button (bottom of the page, remembered per visitor) and `prefers-reduced-motion` both stop every effect and hold each scene on a still frame. Scenes start only when they come within a screen of the viewport and build in idle time. With motion off the wordmark is simply in place. Never add custom cursors, scroll-jacking, parallax or a third scene.
+## 7. Accessibility
 
-## 7. Responsive
+- All text meets 4.5:1 on every stage's panel and card colour, accents included.
+- The landscape canvas has `role="img"` and a written description; animated hints are hidden from
+  screen readers; the full toolkit is in the See all dialog.
+- The calendar is one tab stop with arrow keys; tabs follow the ARIA pattern; dialogs are native
+  `<dialog>` and return focus on close. Tap targets are at least 24px, 40px for card links on touch.
 
-| Width | Changes |
-|---|---|
-| 1100 px and up | Full layout. |
-| 900 to 1100 px | GitHub split stacks. |
-| 640 to 900 px | Bento and Approach become one column. |
-| Under 640 px | The page opens with the hero scene (2:1), then the hero text; the ending scene moves behind the wordmark and the last line only; the contribution map scrolls sideways inside its box and starts at the latest week; the navigation pill tightens (12 px text, then 11 px under 340 px). |
+## 8. Prompt guide for an AI agent
 
-Touch targets are at least 44 px. The page never scrolls sideways; only the contribution map box may.
-
-## 8. Accessibility
-
-- All text, including 11 px labels, meets 4.5:1 on both grounds.
-- Every scene canvas has `role="img"` and a written description.
-- The contribution map is one tab stop with a summary label; arrow keys, Home and End move day by day, and each day is announced.
-- Animated text keeps its real words in `aria-label`; the scrambled letters are hidden from screen readers.
-- Copy results are announced in a polite live region.
-- A "Skip to work" link appears on first Tab, before the navigation pill.
-- The navigation pill is a `nav` landmark; the section being read has `aria-current="true"`.
-
-## 9. Do and don't
-
-- Do keep the hero exactly as it is.
-- Do keep every claim checkable: numbers come from tests or from the GitHub data file.
-- Do credit ascii.rest in the footer and keep its MIT licence with the copied files.
-- Don't load scenes from ascii.rest at runtime; vendor them.
-- Don't add a second accent, gradients on text or emoji. No glass: the only blur is the light one behind the copy button.
-- Don't add more scroll-linked motion than the wordmark, or more than one effect to an element.
-
-## 10. Prompt guide for an AI agent
-
-"Build [page] for Krish Rathore's portfolio using DESIGN.md. Dark grounds #0E0E0F to #04060C, one orange accent #F38020, Instrument Sans with JetBrains Mono labels, numbered section labels, 16 px cards with hairline borders, the minimal 10% navigation pill at the bottom and no top bar. No new motion beyond the table in section 6. Plain HTML, CSS and JavaScript, no framework."
+"Build [page] for Krish Rathore's portfolio using DESIGN.md (Lakeside). A 656px strip over the
+full-screen dot-matrix landscape from scenes.js; panel and accent from the scroll stage; dotted
+edge lines the whole page; bands whose dotted edges cross the screen. Instrument Sans for text,
+JetBrains Mono for uppercase labels and numbers, section heads as numbered label, title and one
+line. Plain HTML, CSS and JavaScript, nothing that moves under reduced motion."
