@@ -110,7 +110,7 @@ dotted leader and a meta on the right, the title, and one line of description.
 - **02 / Work: Selected work.** Four cards: a dot drawing of the idea (tinted by the accent; hover
   shows the real screen), stack label and status, title, two lines, the number that shows it
   works, logos and links. The arrow opens the details (facts, and a "Not yet" line where one is
-  true). More projects below.
+  true). Fun projects below.
 - **03 / Open source: Contributions.** Organisation avatars, Shipped to, Merged/Open tabs, rows of
   pull requests (title, repo, +/- lines, date, state), five then Show all.
 - **04 / Toolkit: Tools I have used.** Three rows of logo chips drifting slowly; See all opens the
