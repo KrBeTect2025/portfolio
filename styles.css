@@ -241,7 +241,14 @@ html.at-end .index, html.at-end .rail { opacity: 0; pointer-events: none; }
 .card:hover { border-color: var(--line-2); }
 .card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--panel), #000 30%); margin-bottom: 14px; }
 .card[data-project="peer"] { --cc: var(--green); } .card[data-project="vault"] { --cc: var(--amber); }
-.card[data-project="lab"] { --cc: var(--sky); } .card[data-project="desktop"] { --cc: var(--lilac); }
+.card[data-project="lab"] { --cc: var(--sky); }
+/* An odd last card fills the row: picture on the left, text on the right. */
+@media (min-width: 761px) {
+  .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; align-content: start; }
+  .cards > .card:last-child:nth-child(odd) > * { grid-column: 2; }
+  .cards > .card:last-child:nth-child(odd) > .card__media { grid-column: 1; grid-row: 1 / span 6; margin-bottom: 0; align-self: start; }
+  .cards > .card:last-child:nth-child(odd) > .card__row { margin-top: 4px; }
+}
 /* Spotlight: a soft glow in the card's colour follows the pointer. */
 .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--cc, var(--accent)) 13%, transparent), transparent 70%); }
 @media (hover: hover) { .card:hover::before { opacity: 1; } }

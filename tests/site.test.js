@@ -265,7 +265,7 @@ function tipText(day) {
   // ---------- Projects ----------
   await test("project details open in a dialog with the right title and facts, and close with Escape", async () => {
     const page = await newPage(); await page.goto(BASE);
-    for (const name of ["PEER", "Vault", "Lab Report Explainer", "Desktop environment"]) {
+    for (const name of ["PEER", "Vault", "Lab Report Explainer"]) {
       await page.click(`.card:has(h3:text-is("${name}")) .card__open`); await sleep(200);
       assert((await page.textContent("#pdTitle")) === name, "title for " + name);
       assert((await page.$$("#pdBody .facts-list dt")).length >= 3, "facts for " + name);

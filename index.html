@@ -239,39 +239,11 @@
           </div>
         </article>
 
-        <article class="card" data-project="desktop">
-          <div class="card__media">
-            <span class="card__dots" style="-webkit-mask-image:url(assets/projects/desktop-dots.png);mask-image:url(assets/projects/desktop-dots.png)"></span>
-          </div>
-          <div class="card__row"><span class="label">QML / Qt Quick / Python</span><span class="tag">In daily use</span></div>
-          <h3>Desktop environment</h3>
-          <p class="card__desc">My own Linux desktop, <span class="hl hl--idea">used every day</span>: the bar, notifications, lock screen, live football scores, weather, calendar reminders and notes.</p>
-          <p class="card__big"><span class="num-lg">19</span><span>plugins over 248 commits, rebuilt on a fresh machine by one command</span></p>
-          <div class="card__foot">
-            <span class="stack"><svg class="ic" role="img" aria-label="QML and Qt Quick"><use href="#i-qt"/></svg><svg class="ic" role="img" aria-label="Hyprland"><use href="#i-hyprland"/></svg><svg class="ic" role="img" aria-label="Arch Linux"><use href="#i-archlinux"/></svg><svg class="ic" role="img" aria-label="SQLite"><use href="#i-sqlite"/></svg><svg class="ic" role="img" aria-label="Bash"><use href="#i-gnubash"/></svg></span>
-            <span class="card__links">
-              <button type="button" class="card__open" data-label="Details" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg><span class="sr">More about the desktop environment</span></button>
-            </span>
-          </div>
-          <div class="card__more" hidden>
-            <p>The desktop I work in every day, built plugin by plugin on Hyprland: from the status bar and lock screen to a live football score next to the clock and Google Calendar reminders.</p>
-            <dl class="facts-list">
-              <dt>Size</dt><dd>19 plugins over 248 commits</dd>
-              <dt>Setup</dt><dd>One command rebuilds it on a fresh machine</dd>
-              <dt>Care</dt><dd>Every change is versioned behind a secret scanner, and it repairs itself after each system update</dd>
-            </dl>
-            <p class="more__stack">QML, Qt Quick, JavaScript, Python, SQLite, Bash, systemd, Hyprland</p>
-          </div>
-        </article>
       </div>
 
       <details class="more-projects">
-        <summary><span>More projects</span><span class="leader" aria-hidden="true"></span><span class="label">4</span><svg class="ic ic--sm more-projects__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <summary><span>More projects</span><span class="leader" aria-hidden="true"></span><span class="label">3</span><svg class="ic ic--sm more-projects__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
         <ul class="minor">
-          <li>
-            <span class="card__dots minor__dots" style="-webkit-mask-image:url(assets/projects/video-dots.png);mask-image:url(assets/projects/video-dots.png)" aria-hidden="true"></span>
-            <div><h3>Video editing engine</h3><p>Cuts raw clips into reels on the beat, with word-by-word captions and 42 effects. 7 reels delivered, including a brand ad.</p><p class="minor__stack">Python, FFmpeg, faster-whisper, OpenCV</p></div>
-          </li>
           <li>
             <div><h3><a href="https://github.com/KrBeTect2025/inkboard" target="_blank" rel="noopener" aria-describedby="newTab">inkboard<svg class="ic ic--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></h3><p>A whiteboard that turns mouse handwriting into neat hand-drawn text.</p><p class="minor__stack">JavaScript, Canvas</p></div>
           </li>
@@ -339,7 +311,7 @@
       <dl class="asides">
         <div><dt class="label">Lately</dt><dd>Open source fixes in <span class="hl hl--org">AMD GAIA</span> and <span class="hl hl--org">Elastic</span>, and LLM features checked by plain code.</dd></div>
         <div><dt class="label">Currently building</dt><dd>Lab Report Explainer, and the public demo of Vault.</dd></div>
-        <div><dt class="label">Toolkit</dt><dd>Python, FastAPI, Java, Spring Boot, PostgreSQL, Redis, Docker, pytest and Playwright.</dd></div>
+        <div><dt class="label">Toolkit</dt><dd>Python, FastAPI, Java, Spring Boot, PostgreSQL, Redis, Docker, pytest and JUnit.</dd></div>
       </dl>
       <ol class="rules">
         <li><span class="rules__n" aria-hidden="true">01</span><span>Test on the real link, not only on my own machine. Some bugs only show up over the internet.</span></li>
@@ -416,10 +388,10 @@
     <div class="sheet__body toolkit" id="toolkitList">
       <!-- One list per group. data-row puts the item on one of the three moving rows. -->
       <section><h3>Languages</h3><ul>
-        <li data-row="1" data-icon="python">Python</li><li data-row="1" data-icon="openjdk">Java</li><li data-row="1" data-icon="javascript">JavaScript</li><li data-row="1" data-icon="typescript">TypeScript</li><li data-row="1" data-icon="c">C</li><li data-row="1" data-icon="dots">SQL</li><li data-row="1" data-icon="go">Go</li><li data-row="1" data-icon="gnubash">Bash</li><li data-row="1" data-icon="qt">QML</li><li data-row="1" data-icon="lua">Lua</li><li data-row="1" data-icon="html5">HTML</li><li data-row="1" data-icon="css">CSS</li>
+        <li data-row="1" data-icon="python">Python</li><li data-row="1" data-icon="openjdk">Java</li><li data-row="1" data-icon="javascript">JavaScript</li><li data-row="1" data-icon="c">C</li><li data-row="1" data-icon="dots">SQL</li><li data-row="1" data-icon="go">Go</li><li data-row="1" data-icon="gnubash">Bash</li><li data-row="1" data-icon="qt">QML</li><li data-row="1" data-icon="lua">Lua</li><li data-row="1" data-icon="html5">HTML</li><li data-row="1" data-icon="css">CSS</li>
       </ul></section>
       <section><h3>Backend and web</h3><ul>
-        <li data-row="2" data-icon="fastapi">FastAPI</li><li data-row="2" data-icon="springboot">Spring Boot</li><li data-row="2" data-icon="springsecurity">Spring Security</li><li data-row="2" data-icon="nodedotjs">Node.js</li><li data-row="2" data-icon="express">Express</li><li data-row="2" data-icon="react">React</li><li data-row="2" data-icon="webrtc">WebRTC</li><li data-row="2" data-icon="dots">WebSockets</li><li data-row="2" data-icon="dots">REST APIs</li><li data-row="2" data-icon="jsonwebtokens">JWT</li><li data-row="2" data-icon="pydantic">Pydantic</li>
+        <li data-row="2" data-icon="fastapi">FastAPI</li><li data-row="2" data-icon="springboot">Spring Boot</li><li data-row="2" data-icon="springsecurity">Spring Security</li><li data-row="2" data-icon="nodedotjs">Node.js</li><li data-row="2" data-icon="express">Express</li><li data-row="2" data-icon="webrtc">WebRTC</li><li data-row="2" data-icon="dots">WebSockets</li><li data-row="2" data-icon="dots">REST APIs</li><li data-row="2" data-icon="jsonwebtokens">JWT</li><li data-row="2" data-icon="pydantic">Pydantic</li>
       </ul></section>
       <section><h3>Data</h3><ul>
         <li data-row="2" data-icon="postgresql">PostgreSQL</li><li data-row="2" data-icon="sqlite">SQLite</li><li data-row="2" data-icon="redis">Redis</li><li data-row="2" data-icon="mongodb">MongoDB</li><li data-row="2" data-icon="flyway">Flyway</li>
@@ -431,7 +403,7 @@
         <li data-row="1" data-icon="docker">Docker</li><li data-row="1" data-icon="githubactions">GitHub Actions</li><li data-row="1" data-icon="render">Render</li><li data-row="1" data-icon="apachemaven">Maven</li><li data-row="3" data-icon="linux">Linux</li><li data-row="3" data-icon="archlinux">Arch Linux</li><li data-row="3" data-icon="hyprland">Hyprland</li><li data-row="3" data-icon="dots">systemd</li><li data-row="1" data-icon="git">Git</li><li data-row="1" data-icon="github">GitHub</li><li data-row="2" data-icon="virustotal">VirusTotal API</li>
       </ul></section>
       <section><h3>Testing</h3><ul>
-        <li data-row="3" data-icon="pytest">pytest</li><li data-row="3" data-icon="junit5">JUnit 5</li><li data-row="3" data-icon="dots">Testcontainers</li><li data-row="3" data-icon="dots">Playwright</li>
+        <li data-row="3" data-icon="pytest">pytest</li><li data-row="3" data-icon="junit5">JUnit 5</li><li data-row="3" data-icon="dots">Testcontainers</li>
       </ul></section>
     </div>
   </dialog>
