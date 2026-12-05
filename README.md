@@ -10,6 +10,8 @@ dependencies (fonts load from Google Fonts, with system fallbacks).
 
 - `index.html`: all the words and links on the page, the project details, the grouped toolkit
   list and the icon set (tech logos from [Simple Icons](https://simpleicons.org), CC0).
+- `privacy.html`: the privacy policy for the site and for my personal Google sign-in app
+  (the Google Drive mount). Google's consent screen links to it.
 - `styles.css`: colours, type, the line geometry and layout. The tokens are at the top.
 - `scenes.js`: the two pictures, drawn live on canvas: the landscape (behind the page on wide
   screens, the opening picture on phones) and the aurora behind the ending. All original

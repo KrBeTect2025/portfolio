@@ -54,7 +54,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site data
-          cp index.html styles.css script.js scenes.js og.png Krish_Rathore_Resume.pdf _site/
+          cp index.html privacy.html styles.css script.js scenes.js og.png Krish_Rathore_Resume.pdf _site/
           # Project pictures, and the calendar, pull requests and organisation avatars.
           cp -r assets data _site/
           # Tag the CSS and JS links with this commit, so a browser never mixes a new page with an old cached file.
